@@ -1,0 +1,24 @@
+stateDiagram-v2
+    [*] --> Scheduled: Validated scheduling
+    Scheduled --> Scheduled: Reschedule after version and conflict checks
+    Scheduled --> Scheduled: Update allowed attendance or group roster
+    Scheduled --> Cancelled: Authorized cancellation
+    Scheduled --> Completed: Lesson ended and final attendance supplied
+    Cancelled --> [*]
+    Completed --> [*]
+    note right of Scheduled
+        School time zone applies.
+        New lessons last 50 minutes.
+        Teacher break is at least 10 minutes.
+        Planning does not reserve lesson credit.
+        Rescheduling keeps the scheduled status.
+    end note
+    note right of Completed
+        Attendance is saved per enrollment.
+        Present - one lesson-unit debit, valued when a price basis exists.
+        Absent or excused - no new debit under current policy.
+        Related status, attendance, debit, and finance writes commit together.
+        Matching replay returns saved success; changed attendance is rejected.
+        Failures before commit roll back; uncertain outcomes require reconciliation.
+        Current APIs do not edit, reschedule, or cancel completed lessons.
+    end note

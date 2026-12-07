@@ -1,0 +1,44 @@
+erDiagram
+    STAFF_USER ||--o{ STAFF_SESSION : authenticates
+    STAFF_USER ||--o{ LEAD_ACTIVITY : records
+    LEAD ||--o{ LEAD_ACTIVITY : has_history
+    STUDENT |o--o{ LEAD : may_be_linked
+    STUDENT ||--o{ ENROLLMENT : has
+    STAFF_USER |o--o{ STUDY_GROUP : teaches
+    STAFF_USER |o--o{ ENROLLMENT : individual_assignment
+    STUDY_GROUP |o--o{ ENROLLMENT : group_membership
+    ENROLLMENT |o--o{ LESSON : individual_target
+    STUDY_GROUP |o--o{ LESSON : group_target
+    LESSON ||--o{ ATTENDANCE : has_saved_roster
+    ENROLLMENT ||--o{ ATTENDANCE : participates
+    ENROLLMENT ||--o{ BALANCE_ENTRY : has_units
+    LESSON |o--o{ BALANCE_ENTRY : may_debit
+    ENROLLMENT ||--o{ PAYMENT_REQUEST : has_invoices
+    PAYMENT_REQUEST |o--o| BALANCE_ENTRY : may_credit
+    PAYMENT_REQUEST ||--o| PAYMENT_RECEIPT : may_confirm
+    BALANCE_ENTRY ||--o| PAYMENT_RECEIPT : credit_reference
+    LESSON ||--o{ SERVICE_CHARGE : may_be_valued
+    ATTENDANCE ||--o| SERVICE_CHARGE : attendance_reference
+    BALANCE_ENTRY ||--o| SERVICE_CHARGE : debit_reference
+    PAYMENT_RECEIPT ||--o{ ALLOCATION : supplies_units
+    SERVICE_CHARGE ||--o| ALLOCATION : may_be_covered
+    STAFF_USER ||--o{ EXPENSE : records
+
+    STAFF_USER {
+        string role
+    }
+    ENROLLMENT {
+        string format
+    }
+    LESSON {
+        string status
+    }
+    ATTENDANCE {
+        string status
+    }
+    BALANCE_ENTRY {
+        int lesson_unit_change
+    }
+    PAYMENT_REQUEST {
+        string status
+    }

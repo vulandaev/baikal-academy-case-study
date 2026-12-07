@@ -1,0 +1,52 @@
+sequenceDiagram
+    actor Staff as Staff member
+    actor Buyer
+    participant App as Next.js application
+    participant DB as PostgreSQL
+    participant Provider as Robokassa
+    participant Tax as Provider tax receipt service
+    Staff->>App: Request invoice for an enrollment
+    App->>DB: Save server-side price and checkout snapshot
+    App-->>Staff: Hosted checkout link
+    Staff-->>Buyer: Share link manually
+    Buyer->>Provider: Review order and pay
+    par Payment notification
+        Provider->>App: Signed payment notification
+        App->>App: Verify signature, amount, identity, and mode
+        alt Invalid parameters or signature
+            App-->>Provider: HTTP 400 or 403, no success acknowledgment
+        else Protocol verification passes
+            App->>DB: BEGIN and try transaction-level invoice gate
+            alt Gate is busy
+                App->>DB: ROLLBACK
+                App-->>Provider: HTTP 503, no success acknowledgment
+            else Gate acquired
+                App->>DB: Lock enrollment and invoice, verify frozen terms
+                alt Invoice already posted
+                    App->>DB: Verify the stored financial result matches
+                else Invoice not yet posted
+                    App->>DB: Confirm invoice, insert credit and payment receipt
+                    App->>DB: Apply eligible existing allocations
+                end
+                alt A check or write fails before commit
+                    App->>DB: ROLLBACK
+                    App-->>Provider: HTTP 409, 503, or 500, no success acknowledgment
+                else Ready to commit
+                    App->>DB: COMMIT
+                    alt Commit confirmed
+                        DB-->>App: Committed
+                        App-->>Provider: HTTP 200 with OK and invoice ID
+                    else Commit outcome uncertain
+                        App->>DB: Attempt rollback and release or discard connection
+                        App-->>Provider: Non-success HTTP response, result unconfirmed
+                        Note over App,DB: A later valid retry reconciles the stored result. Rollback cannot undo a completed commit.
+                    end
+                end
+            end
+        end
+    and Tax receipt
+        Provider->>Tax: Submit service line items
+        Tax-->>Provider: Tax receipt outcome
+    end
+    Note over App,Provider: Possible repeated notifications follow the same flow. Actual provider retry timing was not independently verified.
+    Note over App,DB: The accounting payment receipt and the provider tax receipt are different records.

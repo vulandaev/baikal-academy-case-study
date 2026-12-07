@@ -1,0 +1,25 @@
+flowchart TD
+    Candidate["Isolated candidate from a verified production base"]
+    QA["Release-specific tests and production build"]
+    Artifact["Approved file list, patch, and hashes"]
+    Gate{"Preflight passed and release approved?"}
+    Abort["Stop: nothing is published"]
+    Publish["Clean, isolated publish copy"]
+    Git["Verify staged files and create one release commit"]
+    Push["Fast-forward push, no force-push"]
+    Cloud["Automatic platform build and deployment"]
+    Verify{"Release, service health, and read-only smoke checks OK?"}
+    Accept["Record production acceptance"]
+    Diagnose["Stop and preserve safe diagnostics"]
+    RollbackGate{"Code rollback approved?"}
+    Revert["Reviewed revert commit and push (database unchanged)"]
+    Hold["Hold release actions and assess the next step"]
+    FixForward["New fix-forward candidate with separate approval"]
+    Candidate --> QA --> Artifact --> Gate
+    Gate -->|"No"| Abort
+    Gate -->|"Yes"| Publish --> Git --> Push --> Cloud --> Verify
+    Verify -->|"Yes"| Accept
+    Verify -->|"Critical regression"| Diagnose --> RollbackGate
+    RollbackGate -->|"Yes"| Revert --> Cloud
+    RollbackGate -->|"No"| Hold
+    Hold -.->|"Only with separate approval"| FixForward -.-> Candidate

@@ -1,0 +1,29 @@
+flowchart TB
+    Staff["School staff"]
+    Buyer["Student or parent"]
+    subgraph APP["Single Next.js application"]
+        Public["Public RU/EN pages"]
+        StaffPages["Staff pages (Server Components)"]
+        Forms["Staff forms (Client Components)"]
+        API["HTTP route handlers"]
+        Domain["Domain modules"]
+        Pool["PostgreSQL connection pool"]
+        Public --> API
+        StaffPages --> Forms
+        Forms --> API
+        StaffPages -->|"Server-side reads"| Pool
+        API --> Domain
+        Domain --> Pool
+    end
+    DB[("Managed PostgreSQL")]
+    Provider["Robokassa hosted checkout"]
+    Fiscal["Provider-generated tax receipts"]
+    Mirror["Optional inquiry mirror"]
+    Staff --> StaffPages
+    Staff -.->|"Shares payment link"| Buyer
+    Buyer --> Public
+    Buyer -->|"Pays"| Provider
+    Provider -->|"Signed payment notification"| API
+    Provider --> Fiscal
+    API --> Mirror
+    Pool --> DB

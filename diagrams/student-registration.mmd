@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor Staff as Staff member
+    participant App as Next.js application
+    participant DB as PostgreSQL
+    Staff->>App: Submit registration with course and format
+    App->>App: Authenticate and check permissions
+    App->>DB: BEGIN and lock current actor, session, and lead
+    DB-->>App: Current lead and operation history
+    alt Operation ID already recorded for this lead
+        App->>DB: Compare business intent and linked enrollment
+        alt Intent matches
+            App->>DB: COMMIT without new writes
+            App-->>Staff: HTTP 200, original student and enrollment
+        else Intent differs
+            App->>DB: ROLLBACK
+            App-->>Staff: HTTP 409 Conflict, no new registration changes
+        end
+    else New operation
+        App->>App: Validate version, course, format, and assignment
+        alt Validation fails
+            App->>DB: ROLLBACK
+            App-->>Staff: Error, no registration writes
+        else Selection is valid
+            App->>DB: Link existing student or create student
+            App->>DB: Create or confirm matching enrollment
+            App->>DB: Update lead and append activity
+            alt A write fails before commit
+                App->>DB: ROLLBACK
+                App-->>Staff: Error, related registration writes rolled back
+            else All required writes succeed
+                App->>DB: COMMIT
+                App-->>Staff: Confirm student and enrollment after commit confirmation
+                Staff->>App: Open assigned student list
+            end
+        end
+    end
+    Note over Staff,DB: An uncertain response is recovered with the original operation ID, not a new registration.
