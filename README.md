@@ -32,6 +32,61 @@ Baikal Academy brings those workflows into one system while keeping four things 
 - Server-priced payment requests, signed payment notifications, and tax receipt line items.
 - Separate tracking of payments received, delivered services, expenses, advances, and allocations.
 
+## Product screenshots
+
+Selected views from the public site and isolated local QA. Staff records, lesson balances, and future lesson dates are synthetic; mobile views were captured with an emulated viewport.
+
+Internal staff workflows are currently localized for the operating school team. Some screens are shown in Russian to demonstrate enrollment controls, teaching assignments, scheduling, and balance review; all walkthrough captions are in English.
+
+### Public programs and pricing
+
+![English landing-page pricing section with individual and group lesson options](screenshots/product/public-landing-pricing.png)
+
+The landing page explains the available programs and lesson formats before a visitor starts an inquiry. These are public catalog prices, not school revenue or customer transactions.
+
+### 24-hour school-time scheduling
+
+![Open calendar beside 24-hour lesson scheduling controls in the teacher workspace](screenshots/product/lesson-scheduling.png)
+
+A shared calendar and separate hour/minute selectors make school time explicit. Teachers can review scheduled lesson counts and balance warnings alongside the lesson form.
+
+<details>
+<summary>Explore enrollment, attendance, intake, and mobile views</summary>
+
+### Admin enrollment management
+
+![Administrator enrollment table with teaching assignments, status controls, and synthetic balances](screenshots/product/admin-enrollment-management.png)
+
+Administrators manage teaching assignments and enrollment status beside scheduling controls. Intentionally long synthetic names also show how the table handles wrapping.
+
+### Teacher workspace
+
+![Teacher view of assigned individual and group enrollments with lesson planning controls](screenshots/product/teacher-workspace.png)
+
+Teachers work with their assigned individual and group enrollments. The view keeps lesson balances, scheduled counts, and planning controls together.
+
+### Consultation intake
+
+![English consultation form showing program, preferred lesson format, comments, and consent](screenshots/product/consultation-intake.png)
+
+This selected section of the public form collects program and format preferences, comments, and consent. Contact fields and customer submissions are not shown.
+
+### Attendance and balance review
+
+![Group attendance review with synthetic participants and a balance warning before completion](screenshots/product/attendance-balance-review.png)
+
+Staff review each participant's attendance and the lesson-unit impact before completion. A warning highlights insufficient lesson credit without changing the existing completion rules.
+
+### Responsive enrollment cards
+
+<img src="screenshots/product/mobile-enrollment.png" alt="Mobile enrollment card with status, synthetic lesson balance, warning, and scheduling controls" width="390">
+
+On a mobile-sized viewport, enrollment information becomes a readable card with the same status, balance, and scheduling controls. This is a browser viewport capture, not a claim of physical-device QA.
+
+</details>
+
+For payment requests, callbacks, and the financial ledger, see the [payment integration case study](PAYMENT-INTEGRATION.md).
+
 ## Engineering highlights
 
 - **Idempotent payment callbacks.** Valid notifications post invoice confirmation, lesson credit, and the accounting record in one PostgreSQL transaction. A matching retry verifies the saved result without another credit; a concurrent request may receive HTTP 503 while the transaction gate is busy.
