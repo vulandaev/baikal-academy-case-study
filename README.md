@@ -1,4 +1,4 @@
-# Baikal Academy
+# Baikal Online School
 
 **A production operations platform for a small online school: inquiries, enrollment, scheduling, attendance, lesson balances, and online payments in one Next.js and PostgreSQL application.**
 
@@ -20,7 +20,7 @@ This repository is a written case study. The application source code and operati
 
 A small online school handled inquiries, enrollment, scheduling, payment requests, and payment tracking across separate manual tools. That made it easy to create duplicate requests, lose track of enrolled students, make scheduling mistakes, and interpret the same money in two different ways.
 
-Baikal Academy brings those workflows into one system while keeping four things strictly separate: lesson units, confirmed payments, delivered services, and the allocation of payments to services.
+Baikal Online School brings those workflows into one system while keeping four things strictly separate: lesson units, confirmed payments, delivered services, and the allocation of payments to services.
 
 ## What the product does
 
@@ -100,7 +100,7 @@ Each highlight is covered in the [engineering case studies](ENGINEERING-CHALLENG
 
 ## How I built it
 
-I built Baikal Academy with AI-assisted development as my working method, from the first version to production.
+I built Baikal Online School with AI-assisted development as my working method, from the first version to production.
 
 - **Initially:** I worked with ChatGPT and assembled the application in Visual Studio Code. I manually created files for the generated JavaScript pages and components, integrated them, ran the app, checked the results, and drove the fixes.
 - **Since then:** I've worked mainly with AI coding agents, primarily OpenAI Codex, along with Claude Code and Google Antigravity. I use ChatGPT, Claude, and Google Gemini for analysis and reviews.

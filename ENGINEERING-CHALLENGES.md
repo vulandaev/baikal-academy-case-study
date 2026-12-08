@@ -2,7 +2,7 @@
 
 [Back to the case study](README.md)
 
-Eight problems from building and running Baikal Academy. Each case covers what went wrong or could go wrong, the solution that shipped, how it was validated, and the trade-offs. The application is a single Next.js app backed by PostgreSQL.
+Eight problems from building and running Baikal Online School. Each case covers what went wrong or could go wrong, the solution that shipped, how it was validated, and the trade-offs. The application is a single Next.js app backed by PostgreSQL.
 
 **My role in these cases:** I defined the requirements and business rules, evaluated the approaches the AI coding agents proposed, organized the testing, and made the release decisions. AI coding tools generated substantial portions of the implementation and supported code-level reviews; I integrated the work and remained accountable for release outcomes. Test counts come from release test reports in the private repository.
 

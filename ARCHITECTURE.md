@@ -4,7 +4,7 @@
 
 ## Product boundary
 
-Baikal Academy is an operational application for one school. It combines a public website with authenticated administrator and teacher workspaces. A student record is an operational entity, not a student login account.
+Baikal Online School is an operational application for one school. It combines a public website with authenticated administrator and teacher workspaces. A student record is an operational entity, not a student login account.
 
 This document describes production release `076d05f` (December 2026).
 
